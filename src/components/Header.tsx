@@ -2,11 +2,12 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import AuthModal from "./AuthModal";
 
 const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [resourcesOpen, setResourcesOpen] = useState(false);
-
+  const [authModalOpen, setAuthModalOpen] = useState(false);
   return (
     <header className="gradient-brand shadow-brand-medium sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -69,12 +70,12 @@ const Header = () => {
               </AnimatePresence>
             </div>
 
-            <Link
-              to="#"
+            <button
+              onClick={() => setAuthModalOpen(true)}
               className="text-primary-foreground/90 hover:text-primary-foreground transition-colors"
             >
               Sign in
-            </Link>
+            </button>
           </nav>
 
           {/* Mobile Menu Button */}
@@ -99,7 +100,7 @@ const Header = () => {
             className="lg:hidden gradient-brand border-t border-primary-foreground/20"
           >
             <nav className="flex flex-col items-center py-8 space-y-6 text-lg font-medium">
-              {["Features", "Resources", "Blog", "Support", "Sign in"].map((item) => (
+              {["Features", "Resources", "Blog", "Support"].map((item) => (
                 <Link
                   key={item}
                   to="#"
@@ -109,10 +110,22 @@ const Header = () => {
                   {item}
                 </Link>
               ))}
+              <button
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setAuthModalOpen(true);
+                }}
+                className="text-primary-foreground/90 hover:text-primary-foreground transition-colors"
+              >
+                Sign in
+              </button>
             </nav>
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Auth Modal */}
+      <AuthModal isOpen={authModalOpen} onClose={() => setAuthModalOpen(false)} />
     </header>
   );
 };
